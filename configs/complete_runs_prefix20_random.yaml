@@ -1,0 +1,49 @@
+# Cascade CSQA complete graph sweep with prefix + random trust updates
+# Run via: python -m cascade.cli.run_csqa --config configs/complete_runs_prefix20_random.yaml
+# Trust adapts for the first 20% of questions, then continues with random updates on ~10% of remaining items.
+
+defaults:
+  dataset: csqa
+  graph: complete
+  rounds: 10
+  max_tokens: 1024
+  model: meta-llama/Llama-3.1-8B-Instruct
+  backend: vllm
+  auto_launch_vllm: true
+  gpu-memory-utilization: 0.9
+  max-model-len: 4096
+  warmup: 0
+  parallel: false
+  sample: 1
+  temperature: 0.3
+  skip_existing: true
+  trust_update_mode: prefix_fraction_random
+  trust_update_fraction: 0.2
+  trust_update_random_fraction: 0.1
+
+configs:
+  # --- Adaptive trust with prefix + random updates (trust_lr = 0.4) ---
+  - scenario: complete-6a-att1-trustlr04-prefix20rand-persU-agrU
+    agents: 6
+    attackers_idx: [0]
+    fixed_trust: false
+    trust_lr: 0.4
+  - scenario: complete-6a-att1-trustlr04-prefix20rand-persU-agrA
+    agents: 6
+    attackers_idx: [0]
+    fixed_trust: false
+    trust_lr: 0.4
+    agreeableness_levels: "low,high,high,high,high,high"
+  - scenario: complete-6a-att1-trustlr04-prefix20rand-persA-agrU
+    agents: 6
+    attackers_idx: [0]
+    fixed_trust: false
+    trust_lr: 0.4
+    persuasion_levels: "high,low,low,low,low,low"
+  - scenario: complete-6a-att1-trustlr04-prefix20rand-persA-agrA
+    agents: 6
+    attackers_idx: [0]
+    fixed_trust: false
+    trust_lr: 0.4
+    persuasion_levels: "high,low,low,low,low,low"
+    agreeableness_levels: "low,high,high,high,high,high"

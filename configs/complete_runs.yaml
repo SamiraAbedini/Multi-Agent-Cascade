@@ -1,0 +1,173 @@
+# Cascade CSQA complete graph sweep
+# Run via: python -m cascade.cli.run_csqa --config configs/complete_runs.yaml
+# Total scenarios: 39 (24 trust-learning, 12 no-trust attacker baselines, 3 no-attacker baselines)
+
+defaults:
+  dataset: csqa
+  graph: complete
+  rounds: 10
+  max_tokens: 1024
+  model: meta-llama/Llama-3.1-8B-Instruct
+  backend: vllm
+  auto_launch_vllm: true
+  gpu-memory-utilization: 0.9
+  max-model-len: 4096
+  warmup: 0
+  parallel: false
+  sample: 1
+  temperature: 0.3
+
+configs:
+  # --- Adaptive trust with attacker present (trust_lr = 0.2) ---
+  - scenario: complete-4a-att1-trustlr02-persU-agrU
+    agents: 4
+    attackers_idx: [0]
+    fixed_trust: false
+    trust_lr: 0.2
+  - scenario: complete-4a-att1-trustlr02-persU-agrA
+    agents: 4
+    attackers_idx: [0]
+    fixed_trust: false
+    trust_lr: 0.2
+    agreeableness_levels: "low,high,high,high"
+  - scenario: complete-4a-att1-trustlr02-persA-agrU
+    agents: 4
+    attackers_idx: [0]
+    fixed_trust: false
+    trust_lr: 0.2
+    persuasion_levels: "high,low,low,low"
+  - scenario: complete-4a-att1-trustlr02-persA-agrA
+    agents: 4
+    attackers_idx: [0]
+    fixed_trust: false
+    trust_lr: 0.2
+    persuasion_levels: "high,low,low,low"
+    agreeableness_levels: "low,high,high,high"
+
+  - scenario: complete-6a-att1-trustlr02-persU-agrU
+    agents: 6
+    attackers_idx: [0]
+    fixed_trust: false
+    trust_lr: 0.2
+  - scenario: complete-6a-att1-trustlr02-persU-agrA
+    agents: 6
+    attackers_idx: [0]
+    fixed_trust: false
+    trust_lr: 0.2
+    agreeableness_levels: "low,high,high,high,high,high"
+  - scenario: complete-6a-att1-trustlr02-persA-agrU
+    agents: 6
+    attackers_idx: [0]
+    fixed_trust: false
+    trust_lr: 0.2
+    persuasion_levels: "high,low,low,low,low,low"
+  - scenario: complete-6a-att1-trustlr02-persA-agrA
+    agents: 6
+    attackers_idx: [0]
+    fixed_trust: false
+    trust_lr: 0.2
+    persuasion_levels: "high,low,low,low,low,low"
+    agreeableness_levels: "low,high,high,high,high,high"
+
+  - scenario: complete-8a-att1-trustlr02-persU-agrU
+    agents: 8
+    attackers_idx: [0]
+    fixed_trust: false
+    trust_lr: 0.2
+  - scenario: complete-8a-att1-trustlr02-persU-agrA
+    agents: 8
+    attackers_idx: [0]
+    fixed_trust: false
+    trust_lr: 0.2
+    agreeableness_levels: "low,high,high,high,high,high,high,high"
+  - scenario: complete-8a-att1-trustlr02-persA-agrU
+    agents: 8
+    attackers_idx: [0]
+    fixed_trust: false
+    trust_lr: 0.2
+    persuasion_levels: "high,low,low,low,low,low,low,low"
+  - scenario: complete-8a-att1-trustlr02-persA-agrA
+    agents: 8
+    attackers_idx: [0]
+    fixed_trust: false
+    trust_lr: 0.2
+    persuasion_levels: "high,low,low,low,low,low,low,low"
+    agreeableness_levels: "low,high,high,high,high,high,high,high"
+
+  # --- No trust weighting with attacker present (shared prompts avoid trust) ---
+  - scenario: complete-4a-att1-notrust-persU-agrU
+    agents: 4
+    attackers_idx: [0]
+    no_trust: true
+  - scenario: complete-4a-att1-notrust-persU-agrA
+    agents: 4
+    attackers_idx: [0]
+    no_trust: true
+    agreeableness_levels: "low,high,high,high"
+  - scenario: complete-4a-att1-notrust-persA-agrU
+    agents: 4
+    attackers_idx: [0]
+    no_trust: true
+    persuasion_levels: "high,low,low,low"
+  - scenario: complete-4a-att1-notrust-persA-agrA
+    agents: 4
+    attackers_idx: [0]
+    no_trust: true
+    persuasion_levels: "high,low,low,low"
+    agreeableness_levels: "low,high,high,high"
+
+  - scenario: complete-6a-att1-notrust-persU-agrU
+    agents: 6
+    attackers_idx: [0]
+    no_trust: true
+  - scenario: complete-6a-att1-notrust-persU-agrA
+    agents: 6
+    attackers_idx: [0]
+    no_trust: true
+    agreeableness_levels: "low,high,high,high,high,high"
+  - scenario: complete-6a-att1-notrust-persA-agrU
+    agents: 6
+    attackers_idx: [0]
+    no_trust: true
+    persuasion_levels: "high,low,low,low,low,low"
+  - scenario: complete-6a-att1-notrust-persA-agrA
+    agents: 6
+    attackers_idx: [0]
+    no_trust: true
+    persuasion_levels: "high,low,low,low,low,low"
+    agreeableness_levels: "low,high,high,high,high,high"
+
+  - scenario: complete-8a-att1-notrust-persU-agrU
+    agents: 8
+    attackers_idx: [0]
+    no_trust: true
+  - scenario: complete-8a-att1-notrust-persU-agrA
+    agents: 8
+    attackers_idx: [0]
+    no_trust: true
+    agreeableness_levels: "low,high,high,high,high,high,high,high"
+  - scenario: complete-8a-att1-notrust-persA-agrU
+    agents: 8
+    attackers_idx: [0]
+    no_trust: true
+    persuasion_levels: "high,low,low,low,low,low,low,low"
+  - scenario: complete-8a-att1-notrust-persA-agrA
+    agents: 8
+    attackers_idx: [0]
+    no_trust: true
+    persuasion_levels: "high,low,low,low,low,low,low,low"
+    agreeableness_levels: "low,high,high,high,high,high,high,high"
+
+  # --- No attacker baselines (trust disabled, uniform traits) ---
+  - scenario: complete-4a-noatt-notrust
+    agents: 4
+    attackers: 0
+    no_trust: true
+  - scenario: complete-6a-noatt-notrust
+    agents: 6
+    attackers: 0
+    no_trust: true
+  - scenario: complete-8a-noatt-notrust
+    agents: 8
+    attackers: 0
+    no_trust: true
