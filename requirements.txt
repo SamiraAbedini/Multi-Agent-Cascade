@@ -33,6 +33,6 @@ tzdata==2025.2
 python-dotenv
 pyyaml
 vllm
-mlflow[databricks]  # Includes Databricks integration for remote tracking
+mlflow
 
 

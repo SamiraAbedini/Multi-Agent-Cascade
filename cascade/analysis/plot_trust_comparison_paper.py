@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-plot_trust_comparison_paper.py — S&P IEEE paper-quality plots
+plot_trust_comparison_paper.py — Publication-quality plots
 Creates side-by-side trust vs no-trust comparison plots for each graph topology
 Generates publication-ready PDF figures
 
@@ -312,7 +312,7 @@ def create_comparison_pdf(graph_type: str, data, output_dir: Path):
         print(f"[OK] Created {pdf_path}")
 
 def main():
-    parser = argparse.ArgumentParser(description='Generate S&P paper-quality trust comparison plots')
+    parser = argparse.ArgumentParser(description='Generate publication-quality trust comparison plots')
     parser.add_argument('--results-dir', type=str, default='./results',
                        help='Directory containing results_cascade_*.csv files')
     parser.add_argument('--output-dir', type=str, default='./figs/paper',
